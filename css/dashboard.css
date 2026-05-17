@@ -1,0 +1,402 @@
+/* ============================================================
+   E7KAM — dashboard.css
+   Page-specific styles for the dashboard.
+   Requires: main.css
+   ============================================================ */
+
+/* ── Topbar date ──────────────────────────────────────────── */
+.topbar-date {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+}
+
+/* ── Stat Cards Grid ──────────────────────────────────────── */
+.dash-stats {
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: var(--space-8);
+}
+
+.stat-currency {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-right: var(--space-1);
+}
+
+/* ── Base stat card styling (all cards) ───────────────────── */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    border-width: 1px;
+    border-style: solid;
+}
+
+/* Each card gets its own border color, gradient background,
+   and value color based on its type. The icon already has the
+   correct background and color. */
+
+/* Daily Purchases (warning) */
+.stat-card-daily-purchases {
+    border-color: var(--status-warning-border);
+    background: linear-gradient(135deg, #fff 60%, var(--status-warning-bg));
+}
+.stat-card-daily-purchases .stat-card-value {
+    color: var(--status-warning);
+}
+.stat-card-daily-purchases .stat-currency {
+    color: color-mix(in srgb, var(--status-warning) 40%, var(--text-muted));
+}
+
+/* Daily Sales (success) */
+.stat-card-daily-sales {
+    border-color: var(--status-success-border);
+    background: linear-gradient(135deg, #fff 60%, var(--status-success-bg));
+}
+.stat-card-daily-sales .stat-card-value {
+    color: var(--status-success);
+}
+.stat-card-daily-sales .stat-currency {
+    color: color-mix(in srgb, var(--status-success) 40%, var(--text-muted));
+}
+
+/* Monthly Purchases (info) */
+.stat-card-monthly-purchases {
+    border-color: var(--status-info-border);
+    background: linear-gradient(135deg, #fff 60%, var(--status-info-bg));
+}
+.stat-card-monthly-purchases .stat-card-value {
+    color: var(--status-info);
+}
+.stat-card-monthly-purchases .stat-currency {
+    color: color-mix(in srgb, var(--status-info) 40%, var(--text-muted));
+}
+
+/* Monthly Sales (accent/gold) */
+.stat-card-monthly-sales {
+    border-color: rgba(201, 168, 76, 0.4); /* brand-accent with opacity */
+    background: linear-gradient(135deg, #fff 60%, var(--brand-accent-dim));
+}
+.stat-card-monthly-sales .stat-card-value {
+    color: var(--brand-accent);
+}
+.stat-card-monthly-sales .stat-currency {
+    color: color-mix(in srgb, var(--brand-accent) 40%, var(--text-muted));
+}
+
+/* Total Profit (already has .stat-card-profit) */
+.stat-card-profit {
+    border-color: var(--status-success-border);
+    background: linear-gradient(135deg, #fff 60%, var(--status-success-bg));
+    position: relative;
+    overflow: hidden;
+}
+.stat-card-profit .stat-card-value {
+    color: var(--status-success);
+}
+.stat-card-profit .stat-currency {
+    color: color-mix(in srgb, var(--status-success) 40%, var(--text-muted));
+}
+.profit-shine {
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(30,126,80,.08), transparent 70%);
+    pointer-events: none;
+}
+
+/* Optional: add a subtle shine to every card (like profit) */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+.stat-card:hover::after {
+    opacity: 1;
+}
+
+/* Staggered card entrance */
+.dash-stats .stat-card { animation: fadeUp .4s ease both; }
+.dash-stats .stat-card:nth-child(1) { animation-delay: .05s; }
+.dash-stats .stat-card:nth-child(2) { animation-delay: .10s; }
+.dash-stats .stat-card:nth-child(3) { animation-delay: .15s; }
+.dash-stats .stat-card:nth-child(4) { animation-delay: .20s; }
+.dash-stats .stat-card:nth-child(5) { animation-delay: .25s; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Widget Row ───────────────────────────────────────────── */
+.dash-widgets {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+    animation: fadeUp .5s .3s ease both;
+}
+
+.dash-widget { display: flex; flex-direction: column; }
+
+.widget-title-icon { color: var(--brand-accent); margin-left: var(--space-2); }
+.warning-icon      { color: var(--status-warning) !important; }
+
+/* ── Table Legend ─────────────────────────────────────────── */
+.table-legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-6);
+    background: var(--surface-bg);
+    border-bottom: 1px solid var(--border-light);
+    font-size: var(--text-xs);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Sales legend dots */
+.legend-high  i { color: var(--brand-accent); }
+.legend-mid   i { color: var(--status-info); }
+.legend-low   i { color: var(--border-medium); }
+
+/* Stock legend dots */
+.legend-critical     i { color: var(--status-danger); }
+.legend-warning-stock i { color: var(--status-warning); }
+.legend-caution      i { color: var(--status-info); }
+
+/* ── Sales Table — Row Color Tiers ───────────────────────── */
+
+/* High value row (≥ 5000) — warm gold tint */
+.data-table tbody tr.row-tier-high {
+    background: linear-gradient(to left, rgba(201,168,76,.06), transparent 60%);
+    border-right: 3px solid var(--brand-accent);
+}
+.data-table tbody tr.row-tier-high:hover {
+    background: linear-gradient(to left, rgba(201,168,76,.12), rgba(201,168,76,.04) 60%);
+}
+
+/* Mid value row (1000–4999) — cool blue tint */
+.data-table tbody tr.row-tier-mid {
+    background: linear-gradient(to left, rgba(21,101,192,.05), transparent 60%);
+    border-right: 3px solid var(--status-info);
+}
+.data-table tbody tr.row-tier-mid:hover {
+    background: linear-gradient(to left, rgba(21,101,192,.10), rgba(21,101,192,.03) 60%);
+}
+
+/* Low value row (< 1000) — no tint, just neutral left border */
+.data-table tbody tr.row-tier-low {
+    border-right: 3px solid var(--border-medium);
+}
+
+/* Amount cell color per tier */
+.sale-amount.amount-high {
+    color: var(--brand-accent);
+    font-weight: 800;
+    font-family: var(--font-display);
+}
+.sale-amount.amount-mid {
+    color: var(--status-info);
+    font-weight: 700;
+    font-family: var(--font-display);
+}
+.sale-amount.amount-low {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-family: var(--font-display);
+}
+
+.currency-tag {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-right: 3px;
+}
+
+.product-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.product-pill i { color: var(--text-muted); }
+
+/* ── Stock Alert List — Severity Tiers ───────────────────── */
+.stock-alert-list {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: 360px;
+    padding: var(--space-2) 0;
+}
+
+.stock-alert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-6);
+    border-bottom: 1px solid var(--border-light);
+    gap: var(--space-4);
+    transition: background var(--transition-fast);
+    border-right: 3px solid transparent;
+}
+.stock-alert-item:last-child { border-bottom: none; }
+
+/* Critical (qty ≤ 2) — red */
+.stock-alert-item.row-stock-critical {
+    background: rgba(185,28,28,.04);
+    border-right-color: var(--status-danger);
+}
+.stock-alert-item.row-stock-critical:hover {
+    background: var(--status-danger-bg);
+}
+.stock-alert-item.row-stock-critical .stock-alert-name {
+    color: var(--status-danger);
+    font-weight: 700;
+}
+
+/* Warning (qty 3–5) — orange */
+.stock-alert-item.row-stock-warning {
+    background: rgba(160,92,0,.04);
+    border-right-color: #f59e0b;
+}
+.stock-alert-item.row-stock-warning:hover {
+    background: var(--status-warning-bg);
+}
+.stock-alert-item.row-stock-warning .stock-alert-name {
+    color: var(--status-warning);
+    font-weight: 600;
+}
+
+/* Caution (qty > 5) — blue */
+.stock-alert-item.row-stock-caution {
+    background: rgba(21,101,192,.03);
+    border-right-color: var(--status-info);
+}
+.stock-alert-item.row-stock-caution:hover {
+    background: var(--status-info-bg);
+}
+
+.stock-alert-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.stock-alert-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition: color var(--transition-fast);
+}
+.stock-alert-name i { color: var(--text-muted); }
+
+/* ── Quick Actions ────────────────────────────────────────── */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+    animation: fadeUp .5s .4s ease both;
+}
+
+.quick-action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    background: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base);
+    box-shadow: var(--shadow-xs);
+    position: relative;
+    overflow: hidden;
+}
+.quick-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-focus);
+    color: var(--text-primary);
+}
+
+.quick-action-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: transform var(--transition-spring);
+}
+.quick-action-card:hover .quick-action-icon { transform: scale(1.1); }
+
+.quick-action-icon.primary { background: rgba(26,39,68,.08);         color: var(--brand-primary); }
+.quick-action-icon.success { background: var(--status-success-bg);   color: var(--status-success); }
+.quick-action-icon.warning { background: var(--status-warning-bg);   color: var(--status-warning); }
+.quick-action-icon.info    { background: var(--status-info-bg);      color: var(--status-info); }
+.quick-action-icon.accent  { background: var(--brand-accent-dim);    color: var(--brand-accent); }
+
+/* ── Sidebar logout ───────────────────────────────────────── */
+.nav-item-logout            { color: var(--status-danger) !important; opacity: .75; }
+.nav-item-logout:hover      { background: var(--status-danger-bg) !important; color: var(--status-danger) !important; opacity: 1; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1280px) {
+    .quick-actions-grid { grid-template-columns: repeat(3, 1fr); }
+    .dash-stats         { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1100px) {
+    .dash-widgets { grid-template-columns: 1fr; }
+    .dash-stock   { max-height: 340px; }
+}
+@media (max-width: 900px) {
+    .quick-actions-grid { grid-template-columns: repeat(3, 1fr); }
+    .dash-stats         { grid-template-columns: repeat(2, 1fr); }
+    .topbar-date        { display: none; }
+}
+@media (max-width: 600px) {
+    .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+    .dash-stats         { grid-template-columns: repeat(2, 1fr); }
+    .table-legend       { padding: var(--space-2) var(--space-4); gap: var(--space-3); }
+}
+@media (max-width: 420px) {
+    .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+    .dash-stats         { grid-template-columns: 1fr; }
+}

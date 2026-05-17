@@ -1,0 +1,238 @@
+/* ============================================================
+   E7KAM — addProduct.css
+   Requires: main.css
+   Color system:
+     Product name → navy/primary (brand)
+     Cost         → red   (money out)
+     Sell price   → green (money in)
+     Quantity     → blue  (stock/info)
+   ============================================================ */
+
+/* ── Form Layout ──────────────────────────────────────────── */
+.form-card-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: var(--space-6);
+    align-items: start;
+    animation: fadeUp .45s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* ── Field Color Variables ────────────────────────────────── */
+/* Each field group carries its own --field-* tokens */
+
+/* Name — brand navy */
+.field-name   { --field-color: var(--brand-primary);    --field-bg: rgba(26,39,68,.06);   --field-border: rgba(26,39,68,.25);   --field-shadow: rgba(26,39,68,.12); }
+/* Cost — danger red */
+.field-cost   { --field-color: #B91C1C;                  --field-bg: rgba(185,28,28,.06);  --field-border: rgba(185,28,28,.30);  --field-shadow: rgba(185,28,28,.14); }
+/* Price — success green */
+.field-price  { --field-color: var(--status-success);   --field-bg: rgba(30,126,80,.06);  --field-border: rgba(30,126,80,.30);  --field-shadow: rgba(30,126,80,.14); }
+/* Qty — info blue */
+.field-qty    { --field-color: var(--status-info);       --field-bg: rgba(21,101,192,.06); --field-border: rgba(21,101,192,.28); --field-shadow: rgba(21,101,192,.14); }
+
+/* ── Colored Form Group ───────────────────────────────────── */
+.form-group[class*="field-"] .form-label {
+    color: var(--field-color);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+/* Colored icon badge before label text */
+.field-label-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--field-color);
+    flex-shrink: 0;
+}
+
+/* Input gets colored left border + bg tint on focus */
+.form-group[class*="field-"] .form-control {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.form-group[class*="field-"] .form-control:focus {
+    border-color: var(--field-color);
+    box-shadow: 0 0 0 3px var(--field-shadow);
+    background: #fff;
+}
+
+/* Input icon inherits field color */
+.form-group[class*="field-"] .input-icon {
+    color: var(--field-color);
+    opacity: .75;
+}
+.form-group[class*="field-"] .form-control:focus ~ .input-icon,
+.form-group[class*="field-"]:focus-within .input-icon {
+    opacity: 1;
+}
+
+/* ── Currency / unit suffix ───────────────────────────────── */
+.input-suffix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--field-color, var(--text-muted));
+    pointer-events: none;
+    background: var(--field-bg, var(--surface-bg));
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--field-border, var(--border-light));
+    white-space: nowrap;
+}
+
+.input-group:has(.input-suffix) .form-control {
+    padding-left: 64px;
+}
+
+/* ── Profit Preview Strip ─────────────────────────────────── */
+.profit-preview {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--surface-bg);
+    border: 1.5px dashed var(--border-medium);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-weight: 500;
+    transition:
+        background var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base);
+}
+
+.profit-preview i { font-size: 18px; flex-shrink: 0; }
+
+.profit-preview.positive {
+    background: var(--status-success-bg);
+    border: 1.5px solid var(--status-success-border);
+    color: var(--status-success);
+    font-weight: 700;
+}
+
+.profit-preview.negative {
+    background: var(--status-danger-bg);
+    border: 1.5px solid var(--status-danger-border);
+    color: var(--status-danger);
+    font-weight: 700;
+}
+
+/* ── Cost / Price Row divider label ──────────────────────── */
+.price-row-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: calc(var(--space-3) * -1);
+}
+.price-row-header::before,
+.price-row-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-light);
+}
+
+/* ── Form Actions ─────────────────────────────────────────── */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+/* ── Tips Sidebar ─────────────────────────────────────────── */
+.tips-card {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-6));
+}
+
+.tips-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.tip-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: var(--radius-md);
+    background: var(--brand-accent-dim);
+    color: var(--brand-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.tip-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+/* ── Breadcrumb links ─────────────────────────────────────── */
+.topbar-breadcrumb a {
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+.topbar-breadcrumb a:hover { color: var(--brand-primary); }
+
+/* ── Qty field width ──────────────────────────────────────── */
+.form-group-qty { max-width: 320px; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 960px) {
+    .form-card-wrapper  { grid-template-columns: 1fr; }
+    .tips-card          { position: static; }
+}
+
+@media (max-width: 600px) {
+    .form-row           { grid-template-columns: 1fr; }
+    .form-group-qty     { max-width: 100%; }
+    .form-actions       { flex-direction: column; }
+    .form-actions .btn  { width: 100%; justify-content: center; }
+}

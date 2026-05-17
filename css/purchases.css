@@ -1,0 +1,133 @@
+/* ============================================================
+   E7KAM — purchases.css
+   Page-specific styles for the Purchases page.
+   Requires: main.css
+   Color grading:
+     Cost  → red (money out)
+     Quantity → info badge
+   ============================================================ */
+
+/* ── Search bar customization (same as inventory) ───────── */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 600px;
+    width: 100%;
+}
+.search-bar form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+    position: relative;
+}
+.search-bar .search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 16px;
+}
+.search-bar .form-control {
+    padding-right: 42px;
+    flex: 1;
+}
+.search-bar .btn {
+    white-space: nowrap;
+}
+
+/* ── Purchases table enhancements ───────────────────────── */
+.purchases-table td {
+    vertical-align: middle;
+}
+
+/* Product name with icon */
+.product-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+.product-pill i {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Cost color */
+.text-danger {
+    color: var(--status-danger) !important;
+    font-weight: 600;
+    font-family: var(--font-display);
+}
+
+/* Quantity badge adjustments */
+.badge-info {
+    background: var(--status-info-bg);
+    color: var(--status-info);
+    border-color: var(--status-info-border);
+}
+.badge i {
+    margin-left: 4px;
+}
+
+/* Date styling */
+.muted i {
+    margin-left: 4px;
+    opacity: 0.7;
+}
+
+/* Action buttons */
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+.btn-danger-outline {
+    background: transparent;
+    color: var(--status-danger);
+    border: 1.5px solid var(--status-danger-border);
+}
+.btn-danger-outline:hover {
+    background: var(--status-danger-bg);
+    border-color: var(--status-danger);
+}
+
+/* ── Row hover (subtle) ────────────────────────────────── */
+.data-table tbody tr:hover {
+    background: #FAFBFE;
+}
+
+/* ── Responsive adjustments ────────────────────────────── */
+@media (max-width: 768px) {
+    .search-bar {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 100%;
+    }
+    .search-bar form {
+        width: 100%;
+    }
+    .table-actions {
+        flex-direction: column;
+        gap: var(--space-1);
+    }
+    .btn-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+}

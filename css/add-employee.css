@@ -1,0 +1,123 @@
+/* ============================================================
+   E7KAM — add-employee.css
+   Page-specific styles for the Add Employee page.
+   Requires: main.css
+   Color system:
+     Name      → navy/primary
+     Phone     → info blue
+     Passphrase→ brand accent (gold) for security fields
+   ============================================================ */
+
+/* ── Field Color Variables ────────────────────────────────── */
+.field-name              { --field-color: var(--brand-primary);    --field-bg: rgba(26,39,68,.06);   --field-border: rgba(26,39,68,.25);   --field-shadow: rgba(26,39,68,.12); }
+.field-phone             { --field-color: var(--status-info);      --field-bg: rgba(21,101,192,.06); --field-border: rgba(21,101,192,.28); --field-shadow: rgba(21,101,192,.14); }
+.field-passphrase,
+.field-passphrase-confirm { --field-color: var(--brand-accent);    --field-bg: rgba(201,168,76,.08); --field-border: rgba(201,168,76,.35); --field-shadow: rgba(201,168,76,.18); }
+
+/* ── Colored Form Group ───────────────────────────────────── */
+.form-group[class*="field-"] .form-label {
+    color: var(--field-color);
+    font-weight: 700;
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.field-label-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--field-color);
+    flex-shrink: 0;
+}
+
+.form-group[class*="field-"] .form-control {
+    border-color: var(--field-border);
+    background: var(--field-bg);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.form-group[class*="field-"] .form-control:focus {
+    border-color: var(--field-color);
+    box-shadow: 0 0 0 3px var(--field-shadow);
+    background: #fff;
+}
+
+/* Input icon inherits field color */
+.form-group[class*="field-"] .input-icon {
+    color: var(--field-color);
+    opacity: .75;
+}
+.form-group[class*="field-"] .form-control:focus ~ .input-icon,
+.form-group[class*="field-"]:focus-within .input-icon {
+    opacity: 1;
+}
+
+/* ── Password toggle button (styled like login) ──────────── */
+.toggle-password {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    z-index: 2;
+}
+.toggle-password:hover {
+    color: var(--field-color, var(--brand-accent));
+}
+
+/* ── Form actions spacing ────────────────────────────────── */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border-light);
+}
+
+/* ── Focus highlight for form groups (additional) ────────── */
+.form-group.focused .form-label {
+    color: var(--field-color, var(--brand-accent));
+}
+.form-group.focused .form-control {
+    border-color: var(--field-color, var(--brand-accent));
+    box-shadow: 0 0 0 3px var(--field-shadow, rgba(201,168,76,.15));
+}
+
+/* ── Password match hint styling ─────────────────────────── */
+#passwordMatchHint {
+    display: block;
+    margin-top: 4px;
+    font-size: var(--text-xs);
+}
+
+/* ── Responsive tweaks ───────────────────────────────────── */
+@media (max-width: 600px) {
+    .form-actions {
+        flex-direction: column;
+    }
+    .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
